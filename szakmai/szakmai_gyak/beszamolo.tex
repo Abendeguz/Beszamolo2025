@@ -1,0 +1,155 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{styles/dolgozat}
+
+\usepackage{listings}
+% \usepackage{styles/cpp}
+\usepackage{styles/python}
+
+\usepackage{hyperref}
+
+\begin{document}
+
+\include{cover/cimlap}
+
+\newpage
+
+\pagestyle{empty}
+
+\cleardoublepage
+\pagenumbering{gobble}
+\tableofcontents
+\cleardoublepage
+\pagenumbering{arabic}
+
+\newpage
+
+\pagestyle{fancy}
+
+
+\section{Munkahely bemutatása}
+
+\hspace*{\parindent} A munkahely a miskolci egyetem A/4 épülete, az Egyetemváros utcán, amire az Egyetem útról lehet letérni. Pontos címe: Miskolc, Egyetem út 1, 3515. A megbeszéléseket ennek az épületnek az egyik termében tartottunk a konzulens tanárral Piller Imrével. A hely megfelelő volt, hogy az összes taggal együtt találkozva kellemesen meg tudjuk beszélni az észrevételeket, megjegyzéseket. A hely nyitvatartása mellett nem volt probléma egyeztetni megfelelő időpontot.
+A feladatokat szabad időrendben végezhettük el home officeban, ami senkinek sem volt ellenére.
+
+\section{A feladat bemutatása}
+
+\hspace*{\parindent} A projektünk egy videójáték tervezése, dokumentációjának megírása és fejlesztése volt. A játék egy 2D pixelgrafikás, túlélős, egérrel irányítós játék, ami hasonló a Papers Please népszerű játékhoz. A játék a kommunizmus idején játszódik és a célja, hogy túléljünk a rendszerváltásig. Több munkahely között kell ingáznunk, ahol mini feladatokat kell ellátnunk a fizetésért, de ha ez nem lenne elég, vigyáznunk kell, hogy mit mondunk, hiszen sok emberrel találkozunk és beszélünk, ahol el kell döntenünk milyen úton fogunk túlélni egyik napról a másikra és saját lelki ismeretünket is valahogy megtartani.
+
+A játék fejlesztését és tervezését négyen végeztük el. Piller Imre egyemi tanársegéd vezetésével. A játék fejleszésének célja az az volt, hogy megtapasztaljuk milyen csapatban egy videójáték megtervezése, leírása, fejlesztése. Tapasztalatokat szerezni a githubon keresztül történő szoros együtműködésnek közös problémamegoldásnak és saját kapacitásunk megtalálására. Szimulálni egy munkahelyi környezetet és annak minden megpróbáltatását.
+
+
+\section{Technológia kiválasztása}
+
+\hspace*{\parindent}A fejlesztéshez a Godot Game Engine keretrendszert választottuk, amely nyílt forráskódú, rugalmas és kifejezetten alkalmas 2D játékok fejlesztésére. Kompatibilis a Github-on keresztüli verziókövetésre. Egyszerű a kezelhetősége, a grafikus felületet és a GDScript nyelvet gyorsan el lehet sajátítani. Platformfüggetlen fejlesztést a Godot Game Engine lehetővé teszi a játék több platformra való exportálását, ez fontos szempontnak minősűlt, hiszen a nem túl grafikailag igénybevevő játékunknak lehetővé kellet tenni, hogy akár okostelefonokon is elérhető legyen illetve még esetleg böngészőben is.
+Platformfüggetlen exportálás támogatja a Windows, Linux, macOS, Android és HTML5 célplatformokat.
+A szakirodalomban több kutatás is foglalkozik a Godot motor szerepével az indie játékfejlesztésben. Holfeld \cite{salmela2022game} kiemeli, hogy a motor jelentősége az indie fejlesztők körében folyamatosan növekszik, mivel a kereskedelmi motorok (pl. Unity, Unreal) alternatívájaként egyre versenyképesebb. Salmela \cite{holfeld2023relevance} szintén hangsúlyozza az open-source jelleg fontosságát, valamint a közösségi tudásmegosztás előnyeit a fejlesztési folyamatban.
+
+
+\section{A tervezés folyamata}
+
+\hspace*{\parindent}A játék alap koncepcióit az első néhány megbeszélésen közösen terveztük meg. A saját ötletünket mindenki számára megfelelően kombinálva alkottuk az alap játék műfaját, alap játék menetét és az ehhez fűződő játék alapjait, ami után alapos feladatfelosztás után kezdtük el a saját részfeladataink pontos kidolgozását. Az általános tervezési folyamatnál fontos volt számomra megfelelő keretek között tartani az ötleteimet úgy, hogy kivitelezhetőek legyenek a megadott ezközeinkel, ugyanakkor prioritizáltam az egyszerű de kiváló játékélményt, valamint a tervezési folyamatnál az egyedi játékmenet. Általában egyenletes felosztást biztosítottunk mindenki számára a tervezés során vagyis minden fajta tervezési rész jutott mindenkinek. Előnye ennek a felosztásnak az, hogy mindanyian képben voltunk a játék össszes részével, így bármikor tudtuk javítani, esetleg kiegészítettni az egyes részeit a feladat dokumentációjának, amelyet a tanár javaslataival kiegészítettük újraformáltuk. A tervezésnél megbeszéltük felmerülő ötleteinket mind a megvalósítással mind a játékmenettel kapcsolatban, én az általános forma dizájnját akakítottam ki és formáltam meg, ami később ismét felosztásra került, így a megvalósítás kissé egységtelen lett. 
+
+
+\subsection{Kinézet}
+
+\hspace*{\parindent}A fejlesztés elején le lett szögezve pixelgrafikus megjelenése a játéknak. A kezdeti terveknek én voltam a felelőse, így keletkezett a HUD ról \ref{fig:textúra1} és egy játéktéről a grafikus vázlat, amiben törekedtem az egyszerü kézenfekvő dizájnra. Az felhasználni kívánt eszközöknél dinamikusan vettem fel az adatokat, ahogyan a fejlesztők igényelték, minden esetben prioritás volt, hogy a megfelelő felhasznáslási jogokat tartalmazó programokat használjunk.
+A textúrák tervezésénél szabadkezet hagytam a csapaton belül, az igy keletkező textúrákat sok fajta programban készítetük el \ref{fig:textúra}.
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{szakmai/szakmai_gyak/images/CAR.png}
+	\caption{HUD és szerelőcsarnok koncepciós rajzok}
+	\label{fig:textúra1}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{szakmai/szakmai_gyak/images/kep1bolt.png}
+	\caption{A bolt textúrák}
+	\label{fig:textúra}
+\end{figure}
+
+
+\subsection{Tervezéssel kapcsolatos tapasztalatok}
+
+\hspace*{\parindent}A tervezési folyamatnál illetve a documentáció elkészítésénél jó pár tapasztalatra tettem szert. A játék grafikai megtervezésénél nagyon sok mindent kell leszögezni, ha csapatban dolgozik az ember, szint úgy a játék leírásánál is sokszor kellett egyes funkciókat megváltoztatni hiszen az egyik leírásban vagy gráfokban át kellet tervezni néhány dolgot, mivel párhuzamosan dolgoztuk ki őket. Valamint könnyebb lett volna máshogy felosztani a dokumentációs feladatokat, hogy minél kevesebb konfliktus lépjen fel (itt nem az emberi konfliktusra gondolok). Jobb megoldásnak láttam volna az összes dokumentáció felszabdalását az elején, hogy mindenki hatékonyabban dolgozhasson.
+Még érdekes tapasztalat hogy a tervezett projektnek mennyire nehéz volt meghatározni a nagyságát, valamint implementációjának nehézségét a terveési folyamatnál.
+
+
+\section{Dokumentáció}
+
+\hspace*{\parindent}A feladat nagy része dokumentáció elkészítése volt amit az üzemi instruktorunk ellenörzött le ami után az észrevételeivel kiegészítettük a dokumentumot. Srs-t, projekt tervet illetve víziót is készítettünk amiben mind részt vettünk. A dokumentáció elkészítése után a Github -on keresztül elküldtük a részünket és ez belekerült a dokumentáció veblapára. A Githu -on le kellett írni a változtatásainkat illetve feltöltéseink rövid leírását vagyis hogy mit küldtünk be. A változtatásoknak kategóriái voltak amiket rá kellett írni a beadott részben hogy könyebb legyen összegezni a változtatásokat és más kimutatásokba is később fel lehet majd használni őket. A dokumentációról is vezettünk munka naplót \ref{fig:naplo} amit mindenkinek magának kellett vezetnie amiben leírtuk hogy min dolgoztunk mettől meddig illetve a értekezleteket is számon tartottuk ezen keresztül.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{szakmai/szakmai_gyak/images/tablazat.png}
+	\caption{Napló}
+	\label{fig:naplo}
+\end{figure}
+
+A dokumentációban elsődlegesen a felmerülő hibák javításával kezdődött, hogy az eddig felépő hiányosságainkat helyretegyük, ugyanis azok egymásra is épűltek, és egyre nagyobbodó leírásokat tartalmaztak. Az egyes részek leírásának megfelelő előző dokumentumokat el kellett olvasni és azok alapján elkészíteni.
+
+
+\section{Implementáció}
+
+\hspace*{\parindent}Az implementáció folyamata nehézkesen ment, mind a projekt nagysága miatt mind amiatt, hogy vissza kellett mennünk a dokumentáció kiegészítéséhez, javításához. Az implementációt úgy osztottuk fel, hogy mindenki kapott egy nagyobb jelenetet vagy térrészt a játékban, amit implementálni kellett. De a későbbiekben rájöttünk, hogy a kivitelezése a leírt funkcióknak idő hiányában nem lesz elkészíthető.
+
+Az én feladatom a bolt elkészítése volt, ahol interakciók voltak a vásárlókkal, és a minijátékok vagyis a termékek rendezése lenne a feladat.
+A kezelt textúrák elkészítése sok időt vett igénybe, hiszen nagyon sok elemet kellett megtervezni, létrehozni. A árúcikkeken át, a pénztárgép felületén keresztül, az árjegyzék \ref{fig:lista} megtervezzése és azok árainak korhű reprezentációjának elkészítése nagyobb feladatnak bizonyult, mint hittem. Sok kutató munkát végeztem, az akkor árúsított árúk összeírásával. 
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{szakmai/szakmai_gyak/images/arlista.png}
+	\caption{Árlista könyv felület}
+	\label{fig:lista}
+\end{figure}
+Ezek elhejezését a bolt térben megkönyítette a Godot kezelő felülete. Az egyes interakciók leprogramozásál, a kezelőfelület használatánál sokat segített a mesterséges inteligencia, amiről már mondhatjuk elengedethetlen a mai versenyképeséghez \cite{klemmer2024aiassistants} - Interjúk és kvalitatív elemzés arról, hogyan használják a fejlesztők az AI segítőket (pl. ChatGPT, GitHub Copilot), különösen biztonsági szempontok és minőség vizsgálata tekintetében.
+
+Az implementációnál figyeltem a részletekre, mint hogy a felhasználónak egyszerű legyen a kezelő felület, amit példáúl úgy oldottam meg, hogy elsötétűljön a környezet, amikor a játékos a pénztárgép kezelő felületét nyítja meg \ref{fig:sotet}.
+Kódrészlet:
+\begin{python}
+func _input_event(viewport, event, shape_idx):
+	if event is InputEventMouseButton and event.pressed:
+		var cashkeyboard = get_node("../CanvasLayer2/CashKeyboard")
+		var overlay = get_node("../CanvasLayer/ColorRect")
+		
+		cashkeyboard.visible = true
+		overlay.modulate.a = 0.0
+		
+		var tween = get_tree().create_tween()
+		tween.tween_property(
+			overlay, "modulate:a", 0.7, 2.0
+		)
+\end{python}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[scale=0.5]{szakmai/szakmai_gyak/images/sotet.png}
+	\caption{Háttér elsötétülés a boltban}
+	\label{fig:sotet}
+\end{figure}
+
+
+\section{Összegzés}
+
+\hspace*{\parindent}A feladat elkészítése során sokat fejlődtem, ami annak volt köszönhető, hogy új szoftvereket próbáltam ki, tapasztalatokat szereztem mind a dokumentácó készítésben, mind a feladatok és elvégzett munkám dokumentációjában, a csapatmunkában, a grafikai elemek megtervezésében és létrehozásában, a Github kezelésében, valamint külömböző funkcióinak megismerésében, a Pyton-szerű kódolásban és a Gotot Engine -ben való játék készítésben. 
+Mindazon által fejlődtem a komunikációban és az ötletek megértetésében. A dokumentácói és fejlesztés számontartásában. 
+
+A játék fejlesztése és tervezése közben sok további ötletem támadt a tapasztalatokból a projekt gördülékenyebbé tételéhez, illteve tovább fejlesztéséhez. Ezek a javaslatok a feladat felosztásától a munka dokumentálásától a leírás kibővítéséig tartanak. Ezek az ötletek csak azért formálódtak meg, mert új látásmódra tettem szert. Olyan munkahelyi környezetet ismertem meg, amit még nem tapasztalhattam meg egyetemi éveim során. 
+
+Azt még meg szeretném jegyezni, hogy igaz hogy egy gyári vagy fejlesztői külső munkahelyet nem ismertem meg, ezáltal nem tudtam külső kapcsolatokat szerezni. Az egyetemen történő munka igazán megfelelő volt számomra, hiszen olyan témával és projektel foglalkozhattunk, ami érdekelt benünnket és a leszerződtetett cégeknél nem volt lehetőség ilyen témában gyakorlatot végezni. Az üzemi instruktor hozzá állása nagyon pozitív véleményt szült bennem, minden problémánkra segítséget nyújtott és belátást biztosított egy munkahely működésére és folyamataira, amibe segítsége nélkűl nehezen tudtunk volna belátást szerezni.
+
+Ezáltal is köszönöm az együttműködésüket a csapattársaimnak a projektben és az üzemi instruktornak, hogy lehetőséget adtak egy munkahelyi környezet kialakitására. 
+
+\clearpage
+
+\addcontentsline{toc}{section}{Hivatkozások}
+\bibliographystyle{plain}
+\bibliography{beszamolo.bib}
+
+\newpage
+
+\include{cover/hasznalati}
+
+\end{document}
